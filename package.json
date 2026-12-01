@@ -1,0 +1,9 @@
+{
+  "name": "nexus-analytics-platform",
+  "version": "1.0.0",
+  "description": "NEXUS End-to-End Data Science & Analytics Dashboard",
+  "scripts": {
+    "dev": "start http://127.0.0.1:8080 && python -m http.server 8080 --bind 127.0.0.1 --directory dashboard",
+    "pipeline": "python python/08_data_cleaning_and_star_schema.py && python python/09_advanced_analytics_and_ml.py"
+  }
+}

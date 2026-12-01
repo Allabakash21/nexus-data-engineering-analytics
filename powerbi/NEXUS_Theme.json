@@ -1,0 +1,16 @@
+{
+  "name": "NEXUS Executive Theme",
+  "dataColors": ["#38BDF8", "#818CF8", "#34D399", "#FBBF24", "#FB7185", "#A78BFA", "#2DD4BF", "#F472B6"],
+  "background": "#0B1020",
+  "foreground": "#F1F5F9",
+  "tableAccent": "#38BDF8",
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [{ "color": { "solid": { "color": "#121A2F" } }, "transparency": 0 }],
+        "border": [{ "show": true, "color": { "solid": { "color": "#1E293B" } }, "radius": 12 }],
+        "title": [{ "fontColor": { "solid": { "color": "#F1F5F9" } }, "fontSize": 13, "fontFamily": "Segoe UI Semibold" }]
+      }
+    }
+  }
+}

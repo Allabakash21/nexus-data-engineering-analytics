@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEXUS — Enterprise Intelligence &amp; Analytics Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Mobile Backdrop -->
+    <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar" class="sidebar">
+      <div class="brand">
+        <div class="brand-logo">N</div>
+        <div>
+          <div class="brand-title">NEXUS</div>
+          <div class="brand-sub">Intelligence Platform</div>
+        </div>
+      </div>
+
+      <nav class="nav-list" aria-label="Intelligence Modules">
+        <button class="nav-item active" data-module="executive">
+          <span class="nav-num">01</span>
+          <span class="nav-label">Executive Intelligence</span>
+        </button>
+        <button class="nav-item" data-module="customer">
+          <span class="nav-num">02</span>
+          <span class="nav-label">Customer Intelligence</span>
+        </button>
+        <button class="nav-item" data-module="product">
+          <span class="nav-num">03</span>
+          <span class="nav-label">Product &amp; Inventory</span>
+        </button>
+        <button class="nav-item" data-module="predictive">
+          <span class="nav-num">04</span>
+          <span class="nav-label">Predictive Analytics</span>
+        </button>
+        <button class="nav-item" data-module="decision">
+          <span class="nav-num">05</span>
+          <span class="nav-label">Decision Intelligence</span>
+        </button>
+        <button class="nav-item" data-module="operations">
+          <span class="nav-num">06</span>
+          <span class="nav-label">Operations Intelligence</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="status-pill">
+          <span class="pulse-dot"></span>
+          <span>Olist Curated Star Schema</span>
+        </div>
+        <button id="themeToggle" class="theme-btn" type="button">
+          <span id="themeIcon">☀️</span>
+          <span id="themeText">Light Mode</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="menuToggle" class="menu-toggle" aria-label="Toggle Menu">☰</button>
+          <div>
+            <h1 id="moduleTitle" class="page-title">01. Executive Intelligence</h1>
+            <p id="moduleSubtitle" class="page-subtitle">Revenue, profit drivers, growth trajectory, and management KPIs</p>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <div class="badge-chip">99,441 Orders</div>
+          <div class="badge-chip accent">Leakage-Free ML</div>
+        </div>
+      </header>
+
+      <!-- Module 01: Executive -->
+      <section id="mod-executive" class="module-view active">
+        <div id="exec-kpis" class="kpi-grid"></div>
+        <div class="charts-grid two-one">
+          <div class="card chart-card">
+            <div class="card-header">
+              <div>
+                <h3>Monthly GMV &amp; Order Volume</h3>
+                <p>Revenue trajectory with month-over-month growth</p>
+              </div>
+            </div>
+            <div id="chart-exec-monthly" class="chart-box tall"></div>
+          </div>
+          <div class="card chart-card">
+            <div class="card-header">
+              <div>
+                <h3>Payment Method Mix</h3>
+                <p>Share of total payment value</p>
+              </div>
+            </div>
+            <div id="chart-exec-payment" class="chart-box tall"></div>
+          </div>
+        </div>
+        <div class="charts-grid two-col">
+          <div class="card chart-card">
+            <div class="card-header">
+              <div>
+                <h3>Regional Revenue &amp; Late Delivery %</h3>
+                <p>Comparing GMV against fulfillment reliability</p>
+              </div>
+            </div>
+            <div id="chart-exec-region" class="chart-box"></div>
+          </div>
+          <div class="card chart-card">
+            <div class="card-header">
+              <div>
+                <h3>Top 12 States by GMV</h3>
+                <p>Geographic concentration of demand</p>
+              </div>
+            </div>
+            <div id="chart-exec-states" class="chart-box"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Module 02: Customer -->
+      <section id="mod-customer" class="module-view">
+        <div id="cust-kpis" class="kpi-grid"></div>
+        <div class="charts-grid two-col">
+          <div class="card chart-card">
+            <div class="card-header">
+              <div>
+                <h3>RFM Customer Segmentation</h3>
+                <p>Customer count &amp; total revenue by behavioral segment</p>
+              </div>
+            </div>
+            <div id="chart-cust-rfm" class="chart-box"></div>
+          </div>
+          <div class="card chart-card">
+            <div class="card-header">
+              <div>
+                <h3>Monthly Cohort Retention (%)</h3>
+                <p>Percentage of cohort returning in subsequent months</p>
+              </div>
+            </div>
+            <div id="chart-cust-cohort" class="chart-box"></div>
+          </div>
+        </div>
+        <div class="card table-card">
+          <div class="card-header">
+            <div>
+              <h3>Segment Performance Breakdown</h3>
+              <p>Recency, frequency, monetary value, and satisfaction per segment</p>
+            </div>
+          </div>
+          <div id="table-cust-segments" class="table-wrap"></div>
+        </div>
+      </section>
+
+      <!-- Module 03: Product & Inventory -->
+      <section id="mod-product" class="module-view">
+        <div id="prod-kpis" class="kpi-grid"></div>
+        <div class="charts-grid two-col">
+          <div class="card chart-card">
+            <div class="card-header">
+              <div>
+                <h3>Top 15 Categories by GMV</h3>
+                <p>Revenue leaders with average review score</p>
+              </div>
+            </div>
+            <div id="chart-prod-top" class="chart-box tall"></div>
+          </div>
+          <div class="card chart-card">
+            <div class="card-header">
+              <div>
+                <h3>High Freight-Burden Categories</h3>
+                <p>Categories with &ge;100 units where shipping erodes margin</p>
+              </div>
+            </div>
+            <div id="chart-prod-freight" class="chart-box tall"></div>
+          </div>
+        </div>
+        <div class="card table-card">
+          <div class="card-header">
+            <div>
+              <h3>ABC Pareto Classification Summary</h3>
+              <p>Class A (top 80% GMV), Class B (next 15%), Class C (long tail 5%)</p>
+            </div>
+          </div>
+          <div id="table-prod-abc" class="table-wrap"></div>
+        </div>
+      </section>
+
+      <!-- Module 04: Predictive Analytics -->
+      <section id="mod-predictive" class="module-view">
+        <div id="pred-kpis" class="kpi-grid"></div>
+        <div class="charts-grid two-one">
+          <div class="card chart-card">
+            <div class="card-header">
+              <div>
+                <h3>6-Month Revenue Forecast</h3>
+                <p>Ridge trend + seasonality model with &plusmn;12% confidence band</p>
+              </div>
+            </div>
+            <div id="chart-pred-forecast" class="chart-box tall"></div>
+          </div>
+          <div class="card chart-card">
+            <div class="card-header">
+              <div>
+                <h3>Late-Delivery Feature Importance</h3>
+                <p>Purchase-time features only (zero data leakage)</p>
+              </div>
+            </div>
+            <div id="chart-pred-features" class="chart-box tall"></div>
+          </div>
+        </div>
+        <div class="charts-grid two-col">
+          <div class="card table-card">
+            <div class="card-header">
+              <div>
+                <h3>Leakage-Free Classifier Confusion Matrix</h3>
+                <p>Evaluated on out-of-time holdout (&ge; 2018-04-01)</p>
+              </div>
+            </div>
+            <div id="pred-confusion" class="confusion-wrap"></div>
+          </div>
+          <div class="card table-card">
+            <div class="card-header">
+              <div>
+                <h3>Isolation Forest Daily Anomalies</h3>
+                <p>Unusual demand spikes &amp; operational outliers</p>
+              </div>
+            </div>
+            <div id="table-pred-anomalies" class="table-wrap"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Module 05: Decision Intelligence -->
+      <section id="mod-decision" class="module-view">
+        <div class="card simulator-card">
+          <div class="card-header">
+            <div>
+              <h3>Interactive What-If Scenario Simulator</h3>
+              <p>Adjust operational, pricing, and marketing levers to simulate business impact</p>
+            </div>
+          </div>
+          <div class="sim-grid">
+            <div class="sim-controls">
+              <div class="slider-group">
+                <div class="slider-label">
+                  <span>Price Discount / Promo (%)</span>
+                  <strong id="val-discount">0%</strong>
+                </div>
+                <input id="sim-discount" type="range" min="0" max="20" step="1" value="0" />
+                <small>Simulates demand elasticity (+1.4% volume per 1% discount) vs margin</small>
+              </div>
+              <div class="slider-group">
+                <div class="slider-label">
+                  <span>Late-Delivery Reduction (%)</span>
+                  <strong id="val-sla">25%</strong>
+                </div>
+                <input id="sim-sla" type="range" min="0" max="80" step="5" value="25" />
+                <small>Pre-dispatch ML routing reduces late orders &amp; lifts review scores</small>
+              </div>
+              <div class="slider-group">
+                <div class="slider-label">
+                  <span>MQL Funnel Shift to Top Channels (%)</span>
+                  <strong id="val-mkt">20%</strong>
+                </div>
+                <input id="sim-mkt" type="range" min="0" max="50" step="5" value="20" />
+                <small>Reallocates leads toward highest-converting acquisition origins</small>
+              </div>
+            </div>
+            <div id="sim-results" class="sim-results"></div>
+          </div>
+        </div>
+
+        <div class="charts-grid two-col">
+          <div class="card chart-card">
+            <div class="card-header">
+              <div>
+                <h3>Marketing Funnel Conversion by Origin</h3>
+                <p>MQL volume vs closed-deal conversion rate</p>
+              </div>
+            </div>
+            <div id="chart-dec-funnel" class="chart-box"></div>
+          </div>
+          <div class="card table-card">
+            <div class="card-header">
+              <div>
+                <h3>Prioritized Management Recommendations</h3>
+                <p>Actionable initiatives tied to quantified impact</p>
+              </div>
+            </div>
+            <div id="dec-recommendations" class="rec-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Module 06: Operations Intelligence -->
+      <section id="mod-operations" class="module-view">
+        <div id="ops-kpis" class="kpi-grid"></div>
+        <div class="charts-grid two-col">
+          <div class="card chart-card">
+            <div class="card-header">
+              <div>
+                <h3>Order Status &amp; Fulfillment Pipeline</h3>
+                <p>Distribution across delivered, shipped, canceled &amp; unavailable</p>
+              </div>
+            </div>
+            <div id="chart-ops-status" class="chart-box"></div>
+          </div>
+          <div class="card chart-card">
+            <div class="card-header">
+              <div>
+                <h3>Review Sentiment &amp; Late-Delivery Impact</h3>
+                <p>How fulfillment delays drive 1–2 star negative reviews</p>
+              </div>
+            </div>
+            <div id="chart-ops-sentiment" class="chart-box"></div>
+          </div>
+        </div>
+        <div class="charts-grid two-col">
+          <div class="card table-card">
+            <div class="card-header">
+              <div>
+                <h3>Top 15 Sellers by GMV</h3>
+                <p>High-volume sellers with delivery &amp; review metrics</p>
+              </div>
+            </div>
+            <div id="table-ops-top-sellers" class="table-wrap"></div>
+          </div>
+          <div class="card table-card">
+            <div class="card-header">
+              <div>
+                <h3>At-Risk Sellers (&ge; 20 Orders, Highest Late %)</h3>
+                <p>Priority candidates for SLA coaching</p>
+              </div>
+            </div>
+            <div id="table-ops-risk-sellers" class="table-wrap"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Optional local bundle for file:// access + JSON fallback -->
+  <script src="data_bundle.js" onerror="console.log('No data_bundle.js, will fetch dashboard_data.json')"></script>
+  <script src="app.js"></script>
+</body>
+</html>

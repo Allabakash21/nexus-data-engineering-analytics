@@ -1,0 +1,21 @@
+validation_type,dataset,column,reference_dataset,total_rows,missing_key_rows,duplicate_or_unmatched_rows,status
+PRIMARY KEY,olist_customers_dataset.csv,customer_id,N/A,99441,0,0,PASS
+PRIMARY KEY,olist_orders_dataset.csv,order_id,N/A,99441,0,0,PASS
+PRIMARY KEY,olist_order_items_dataset.csv,"order_id, order_item_id",N/A,112650,0,0,PASS
+PRIMARY KEY,olist_order_payments_dataset.csv,"order_id, payment_sequential",N/A,103886,0,0,PASS
+PRIMARY KEY,olist_order_reviews_dataset.csv,review_id,N/A,99224,0,814,INVESTIGATE
+PRIMARY KEY,olist_products_dataset.csv,product_id,N/A,32951,0,0,PASS
+PRIMARY KEY,olist_sellers_dataset.csv,seller_id,N/A,3095,0,0,PASS
+PRIMARY KEY,product_category_name_translation.csv,product_category_name,N/A,71,0,0,PASS
+PRIMARY KEY,olist_closed_deals_dataset.csv,mql_id,N/A,842,0,0,PASS
+PRIMARY KEY,olist_marketing_qualified_leads_dataset.csv,mql_id,N/A,8000,0,0,PASS
+FOREIGN KEY,olist_orders_dataset.csv,customer_id,olist_customers_dataset.csv,99441,0,0,PASS
+FOREIGN KEY,olist_order_items_dataset.csv,order_id,olist_orders_dataset.csv,112650,0,0,PASS
+FOREIGN KEY,olist_order_items_dataset.csv,product_id,olist_products_dataset.csv,112650,0,0,PASS
+FOREIGN KEY,olist_order_items_dataset.csv,seller_id,olist_sellers_dataset.csv,112650,0,0,PASS
+FOREIGN KEY,olist_order_payments_dataset.csv,order_id,olist_orders_dataset.csv,103886,0,0,PASS
+FOREIGN KEY,olist_order_reviews_dataset.csv,order_id,olist_orders_dataset.csv,99224,0,0,PASS
+FOREIGN KEY,olist_products_dataset.csv,product_category_name,product_category_name_translation.csv,32951,610,13,INVESTIGATE
+FOREIGN KEY,olist_closed_deals_dataset.csv,mql_id,olist_marketing_qualified_leads_dataset.csv,842,0,0,PASS
+FOREIGN KEY,olist_closed_deals_dataset.csv,seller_id,olist_sellers_dataset.csv,842,0,462,INVESTIGATE
+PRIMARY KEY,olist_geolocation_dataset.csv,No predefined unique primary key,N/A,1000163,0,0,NOT TESTED - INVESTIGATE NATURAL KEY

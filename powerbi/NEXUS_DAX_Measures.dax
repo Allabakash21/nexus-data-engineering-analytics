@@ -1,0 +1,51 @@
+// ============================================================================
+// NEXUS Enterprise Analytics Platform - Power BI DAX Measure Library
+// ============================================================================
+
+// --- 01. EXECUTIVE INTELLIGENCE ---
+Gross GMV = SUM(fact_orders[gross_order_value])
+Items Revenue = SUM(fact_orders[items_revenue])
+Freight Revenue = SUM(fact_orders[freight_revenue])
+Total Orders = DISTINCTCOUNT(fact_orders[order_id])
+Active Customers = DISTINCTCOUNT(fact_orders[customer_unique_id])
+Average Order Value = DIVIDE([Gross GMV], [Total Orders], 0)
+Avg Review Score = AVERAGE(fact_orders[review_score])
+
+GMV MoM % =
+VAR CurrentMonth = [Gross GMV]
+VAR PrevMonth = CALCULATE([Gross GMV], DATEADD(dim_date[full_date], -1, MONTH))
+RETURN DIVIDE(CurrentMonth - PrevMonth, PrevMonth, 0)
+
+// --- 02. CUSTOMER INTELLIGENCE ---
+Repeat Customers =
+COUNTROWS(
+    FILTER(
+        VALUES(fact_orders[customer_unique_id]),
+        CALCULATE([Total Orders]) > 1
+    )
+)
+Repeat Purchase Rate % = DIVIDE([Repeat Customers], [Active Customers], 0)
+Average CLV = DIVIDE([Gross GMV], [Active Customers], 0)
+
+// --- 03. PRODUCT & INVENTORY INTELLIGENCE ---
+Units Sold = COUNTROWS(fact_order_items)
+Freight Share % = DIVIDE(SUM(fact_order_items[freight_value]), SUM(fact_order_items[total_item_value]), 0)
+
+// --- 05. DECISION INTELLIGENCE (WHAT-IF PARAMETERS) ---
+// Assumes What-If Parameter 'Discount %' (0..0.20) & 'SLA Reduction %' (0..0.80)
+Simulated GMV =
+VAR Disc = SELECTEDVALUE('Discount %'[Discount %], 0)
+VAR VolLift = 1 + (Disc * 1.4)
+RETURN [Gross GMV] * VolLift * (1 - Disc)
+
+MQL Total = COUNTROWS(fact_marketing_funnel)
+Closed Deals = SUM(fact_marketing_funnel[is_closed_deal])
+MQL Conversion % = DIVIDE([Closed Deals], [MQL Total], 0)
+
+// --- 06. OPERATIONS INTELLIGENCE ---
+Delivered Orders = CALCULATE([Total Orders], fact_orders[is_delivered] = 1)
+Late Orders = CALCULATE([Total Orders], fact_orders[is_late_delivery] = 1)
+Late Delivery Rate % = DIVIDE([Late Orders], [Delivered Orders], 0)
+On-Time Delivery Rate % = 1 - [Late Delivery Rate %]
+Cancellation Rate % = DIVIDE(CALCULATE([Total Orders], fact_orders[is_canceled_or_unavailable] = 1), [Total Orders], 0)
+Median Delivery Days = MEDIAN(fact_orders[delivery_days])
